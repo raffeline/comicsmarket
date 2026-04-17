@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        :root {
+            --bg-body: #fef7e8;
+            --bg-surface: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #5d6d7e;
+            --accent-orange: #e67e22;
+            --accent-blue: #3498db;
+            --accent-orange-hover: #d35400;
+            --accent-blue-hover: #2980b9;
+            --border: #f0dbc0;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            --footer-bg: #2c3e50;
+            --footer-text: #ecf0f1;
+            --hero-bg: #fff5e6;
+            --logo-color: #e67e22;
+        }
+        body.dark {
+            --bg-body: #1a1a2e;
+            --bg-surface: #16213e;
+            --text-primary: #ecf0f1;
+            --text-secondary: #bdc3c7;
+            --accent-orange: #f39c12;
+            --accent-blue: #3498db;
+            --accent-orange-hover: #e67e22;
+            --accent-blue-hover: #5dade2;
+            --border: #2c3e50;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            --footer-bg: #0f0f23;
+            --footer-text: #95a5a6;
+            --hero-bg: #0f0f23;
+            --logo-color: #f39c12;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        .site-header {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--logo-color);
+        }
+
+        .theme-toggle {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: 3rem;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-orange);
+            color: #ffffff;
+            border-color: var(--accent-orange);
+        }
+        .hero {
+            background: var(--hero-bg);
+            margin: 2rem 2rem 1.5rem 2rem;
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-orange);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-orange-hover);
+            transform: scale(1.02);
+        }
+
+        .hero-image {
+            flex: 0.6;
+            min-width: 180px;
+            background: var(--bg-body);
+            border-radius: 2rem;
+            padding: 1rem;
+            text-align: center;
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--accent-orange);
+            border: 1px solid var(--border);
+        }
+        .shop-section {
+            padding: 1rem 2rem 2rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--accent-blue);
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background-color: var(--bg-surface);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            width: 280px;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-orange);
+        }
+
+        .card-img {
+            background: var(--bg-body);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .card-img img {
+            max-width: 140px;
+            max-height: 140px;
+            object-fit: contain;
+        }
+
+        .card-info {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--accent-orange);
+            font-size: 1.2rem;
+        }
+
+        .btn-buy {
+            background: var(--accent-orange);
+            border: none;
+            color: #ffffff;
+            padding: 0.6rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            cursor: pointer;
+        }
+
+        .btn-buy:hover {
+            background: var(--accent-orange-hover);
+        }
+        .interactive-element {
+            background: var(--bg-surface);
+            margin: 2rem 2rem 1rem 2rem;
+            padding: 1.5rem;
+            border-radius: 1.8rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--bg-body);
+            padding: 0.5rem 1rem;
+            border-radius: 3rem;
+        }
+
+        .rating-label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.3rem;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .star {
+            color: #bdc3c7;
+        }
+
+        .star.active {
+            color: var(--accent-orange);
+        }
+
+        .feedback-text {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .form-block {
+            background: var(--bg-surface);
+            margin: 2rem;
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .survey-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            max-width: 700px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            background: var(--bg-body);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px rgba(52,152,219,0.3);
+        }
+
+        .submit-btn {
+            background: var(--accent-blue);
+            border: none;
+            color: #ffffff;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 200px;
+            margin-top: 0.5rem;
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #10b981;
+        }
+
+        .site-footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .footer-content p {
+            margin: 0.3rem 0;
+        }
+        .cart-counter {
+            background-color: var(--accent-orange);
+            color: #ffffff;
+            border-radius: 2rem;
+            padding: 0.3rem 0.9rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-left: 0.8rem;
+        }
+
+        .header-cart {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-body);
+            padding: 0.3rem 1rem;
+            border-radius: 3rem;
+        }
+        .cart-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .item-count {
+            background: var(--bg-body);
+            padding: 0.2rem 0.6rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .btn-qty {
+            background: var(--border);
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .btn-qty:hover {
+            background: var(--accent-blue);
+            color: #ffffff;
+        }
+        @media (max-width: 720px) {
+            .site-header, .hero, .interactive-element {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+            .cards-container {
+                gap: 1rem;
+            }
+            .product-card {
+                width: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <h1>ComicsMarket</h1>
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <div class="header-cart">
+                <span>корзина</span>
+                <span id="cartTotalCount" class="cart-counter">0</span>
+            </div>
+            <button id="themeSwitcher" class="theme-toggle">тёмная тема</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>скидки этого месяца</h2>
+                <p>любимые товары теперь по низким ценам</p>
+                <button id="heroDetailsBtn" class="btn-primary">каталог</button>
+            </div>
+            <div class="hero-image">
+                от 20%
+            </div>
+        </section>
+
+        <section class="shop-section">
+            <h2 class="section-title">новинки</h2>
+            <div class="cards-container" id="productsContainer">
+            </div>
+        </section>
+        <div class="interactive-element" id="ratingWidget">
+            <div class="rating-box">
+                <span class="rating-label">оцените наш сервис:</span>
+                <div class="stars" id="starContainer">
+                    <span data-value="1" class="star">★</span>
+                    <span data-value="2" class="star">★</span>
+                    <span data-value="3" class="star">★</span>
+                    <span data-value="4" class="star">★</span>
+                    <span data-value="5" class="star">★</span>
+                </div>
+            </div>
+            <div class="feedback-text" id="ratingFeedback">нажмите на звёздочку, чтобы оценить</div>
+        </div>
+        <div class="form-block">
+            <h3 class="form-title">опрос покупателей</h3>
+            <form id="surveyForm" class="survey-form">
+                <div class="form-group">
+                    <label>1. как часто вы совершаете онлайн покупки?</label>
+                    <select name="frequency" required>
+                        <option value="">выберите вариант</option>
+                        <option>каждый день</option>
+                        <option>несколько раз в неделю</option>
+                        <option>раз в неделю</option>
+                        <option>раз в месяц</option>
+                        <option>реже</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>2. какой жанр комиксов вы предпочитаете?</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>3. ваш возраст</label>
+                    <input type="number" min="12" max="99" required>
+                </div>
+                <div class="form-group">
+                    <label>4. как вы узнали о нашем магазине?</label>
+                    <select required>
+                        <option value="">выберите вариант</option>
+                        <option>соцсети</option>
+                        <option>реклама</option>
+                        <option>от друзей</option>
+                        <option>другое</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>5. что бы вы хотели улучшить?</label>
+                    <textarea rows="2" placeholder="ваши пожелания..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">отправить опрос</button>
+                <div id="formFeedback" class="form-message"></div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>2026 ComicsMarket — самые интересные книги</p>
+            <p> +7 (777) 777-77-67 | hello@hii.ru</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const products = [
+                { id: 1, name: "ПОПКУЛЬТ 2001", price: 1290, img: "https://static.insales-cdn.com/images/products/1/2633/2962491977/%D0%9F%D0%BE%D0%BF%D0%BA%D1%83%D0%BB%D1%8C%D1%82_-_2001_-_%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0.jpg"},
+                { id: 2, name: "Человек-бензопила. Книга 5. Купание в ванне. Чувства собаки", price: 1490, img: "https://static.insales-cdn.com/images/products/1/722/686777042/6htB8V2r3EM.jpg"},
+                { id: 3, name: "Виниловая пластинка Порез на собаке — Воспитание и такт", price: 8500, img: "https://static.insales-cdn.com/images/products/1/7995/1010736955/vospitanie_i_takt_porez_na_sobake_1_lp_dogma_rgaza_eu.jpg"},
+                { id: 4, name: "Игорь Угорь 3. Мрачный перезапуск", price: 290, img: "https://static.insales-cdn.com/images/products/1/8155/686792667/8c3ef7bc8b411e3637e2652e3d6c9da8.jpg"}
+            ];
+            let cartItems = {};
+            
+            function updateTotalCartCounter() {
+                const total = Object.values(cartItems).reduce((sum, qty) => sum + qty, 0);
+                const counterSpan = document.getElementById('cartTotalCount');
+                if (counterSpan) counterSpan.innerText = total;
+                localStorage.setItem('demoCart', JSON.stringify(cartItems));
+            }
+
+            function addToCart(productId) {
+                if (!cartItems[productId]) cartItems[productId] = 0;
+                cartItems[productId] += 1;
+                updateTotalCartCounter();
+                updateProductCounterUI(productId);
+            }
+
+            function removeFromCart(productId) {
+                if (!cartItems[productId]) return;
+                cartItems[productId] -= 1;
+                if (cartItems[productId] <= 0) {
+                    delete cartItems[productId];
+                }
+                updateTotalCartCounter();
+                updateProductCounterUI(productId);
+            }
+
+            function updateProductCounterUI(productId) {
+                const countSpan = document.getElementById(`qty_${productId}`);
+                if (countSpan) {
+                    const qty = cartItems[productId] || 0;
+                    countSpan.innerText = qty;
+                }
+            }
+
+            function renderProducts() {
+                const container = document.getElementById('productsContainer');
+                if (!container) return;
+                container.innerHTML = '';
+                products.forEach(prod => {
+                    const currentQty = cartItems[prod.id] || 0;
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <div class="card-img"><img src="${prod.img}" alt="${prod.name}"></div>
+                        <div class="card-info">
+                            <div class="product-title">${prod.name}</div>
+                            <div class="product-price">${prod.price.toLocaleString()} ₽</div>
+                            <div class="cart-controls">
+                                <button class="btn-qty btn-minus" data-id="${prod.id}">−</button>
+                                <span class="item-count" id="qty_${prod.id}">${currentQty}</span>
+                                <button class="btn-qty btn-plus" data-id="${prod.id}">+</button>
+                            </div>
+                            <button class="btn-buy" data-id="${prod.id}">Купить</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+                document.querySelectorAll('.btn-buy').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = parseInt(btn.getAttribute('data-id'));
+                        addToCart(id);
+                        btn.style.transform = 'scale(0.96)';
+                        setTimeout(() => { btn.style.transform = ''; }, 120);
+                    });
+                });
+                document.querySelectorAll('.btn-plus').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = parseInt(btn.getAttribute('data-id'));
+                        addToCart(id);
+                    });
+                });
+                document.querySelectorAll('.btn-minus').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = parseInt(btn.getAttribute('data-id'));
+                        removeFromCart(id);
+                    });
+                });
+            }
+
+            const themeBtn = document.getElementById('themeSwitcher');
+            function toggleTheme() {
+                document.body.classList.toggle('dark');
+                const isDark = document.body.classList.contains('dark');
+                themeBtn.innerHTML = isDark ? 'светлая тема' : 'тёмная тема';
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            }
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark');
+                themeBtn.innerHTML = 'светлая тема';
+            } else {
+                themeBtn.innerHTML = 'тёмная тема';
+            }
+            if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+            const heroBtn = document.getElementById('heroDetailsBtn');
+            if (heroBtn) {
+                heroBtn.addEventListener('click', () => {
+                    alert('✨ каталог: уникальные комиксы и винил!');
+                });
+            }
+
+            const stars = document.querySelectorAll('.star');
+            const feedbackDiv = document.getElementById('ratingFeedback');
+            function setRating(value) {
+                stars.forEach((star, idx) => {
+                    const starVal = parseInt(star.getAttribute('data-value'));
+                    if (starVal <= value) {
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('active');
+                    }
+                });
+                let message = '';
+                if (value === 1) message = '😞';
+                else if (value === 2) message = '🙁';
+                else if (value === 3) message = '😐';
+                else if (value === 4) message = '😊';
+                else if (value === 5) message = '🔥';
+                feedbackDiv.innerHTML = `Оценка: ${value} / 5. ${message}`;
+                localStorage.setItem('userRating', value);
+            }
+            const savedRating = localStorage.getItem('userRating');
+            if (savedRating) setRating(parseInt(savedRating));
+            stars.forEach(star => {
+                star.addEventListener('click', (e) => {
+                    const val = parseInt(star.getAttribute('data-value'));
+                    setRating(val);
+                });
+            });
+
+            const form = document.getElementById('surveyForm');
+            const formFeedback = document.getElementById('formFeedback');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    let valid = true;
+                    const allInputs = form.querySelectorAll('input, select, textarea');
+                    allInputs.forEach(field => {
+                        if (field.hasAttribute('required') && !field.value.trim()) {
+                            valid = false;
+                            field.style.borderColor = '#ef4444';
+                        } else {
+                            field.style.borderColor = '';
+                        }
+                    });
+                    if (!valid) {
+                        formFeedback.innerText = 'пожалуйста, ответьте на все 5 вопросов.';
+                        formFeedback.style.color = '#ef4444';
+                        return;
+                    }
+                    formFeedback.innerText = 'спасибо! ваши ответы успешно отправлены.';
+                    formFeedback.style.color = '#10b981';
+                    form.reset();
+                    setTimeout(() => {
+                        formFeedback.innerText = '';
+                    }, 3000);
+                });
+            }
+
+            const savedCart = localStorage.getItem('demoCart');
+            if (savedCart) {
+                try {
+                    const parsed = JSON.parse(savedCart);
+                    if (typeof parsed === 'object') cartItems = parsed;
+                } catch(e) {}
+            }
+            renderProducts();
+            updateTotalCartCounter();
+            products.forEach(prod => {
+                updateProductCounterUI(prod.id);
+            });
+        })();
+    </script>
+</body>
+</html>
